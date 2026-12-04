@@ -12,6 +12,12 @@ group:
           starting-course.yml
       - source: config_automation.yml
         dest: config_automation.yml
+      - source: _evaluation.qmd
+        dest: _evaluation.qmd
+      - source: _quarto.yml
+        dest: _quarto.yml
+      - source: assets/
+        dest: assets/
   # Repositories to receive changes
     repos: |
       FredHutchGEMs/test-sync
