@@ -28,3 +28,11 @@ Refer to the [cheatsheet](https://www.ottrproject.org/cheatsheets/ottr_quarto_we
 ## Contributing
 
 Contributions are welcome. Please read the [OTTR contributing guide](https://github.com/ottrproject/.github/blob/main/CONTRIBUTING.md).
+
+# {💎 Module Title}
+
+## Description
+
+## Learning Objectives
+
+{{< include _learning_objectives.md >}}
