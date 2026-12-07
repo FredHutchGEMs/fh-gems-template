@@ -53,7 +53,7 @@ jobs:
 
     steps:
       - name: Run render
-      - uses: actions/checkout@v4
+        uses: actions/checkout@v4
         run: |
           python3 -c '
           with open("README.md", "r") as f:
