@@ -57,6 +57,14 @@ jobs:
         with:
           fetch-depth: 0
           
+      # Set up git checkout
+      - name: Set up git checkout
+        run: |
+          git config --global --add safe.directory $GITHUB_WORKSPACE
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+        shell: bash
+          
       - name: Edit README
         run: |
           python3 -c '
@@ -73,8 +81,9 @@ jobs:
           '
       - name: Commit updated README
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
           git add README.md
-          git diff --staged --quiet || git commit -m "Update README from external markdown"
-          git push
+          git commit -m 'Update README with external md'
+          git status
+          git push --force -u origin main
+        shell: bash
+
