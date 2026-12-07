@@ -52,8 +52,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Run render
+      - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          
+      - name: Edit README
         run: |
           python3 -c '
           with open("README.md", "r") as f:
