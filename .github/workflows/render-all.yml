@@ -44,3 +44,33 @@ jobs:
           preview: false
           token: ${{ secrets.GH_PAT }}
           docker_image: ${{needs.yaml-check.outputs.rendering_docker_image}}
+          
+  # GEMs special updating
+  update-readme:
+    name: Update GitHub README
+    needs: render-course
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run render
+      - uses: actions/checkout@v4
+        run: |
+          python3 -c '
+          with open("README.md", "r") as f:
+              readme = f.read()
+          with open("_learning_objectives.md", "r") as f:
+              included = f.read()
+          start = "<!-- INCLUDE:START -->"
+          end = "<!-- INCLUDE:END -->"
+          before = readme.split(start)[0] + start + "\n"
+          after = "\n" + end + readme.split(end)[1]
+          with open("README.md", "w") as f:
+              f.write(before + included + after)
+          '
+      - name: Commit updated README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add README.md
+          git diff --staged --quiet || git commit -m "Update README from external markdown"
+          git push

@@ -35,4 +35,5 @@ Contributions are welcome. Please read the [OTTR contributing guide](https://git
 
 ## Learning Objectives
 
-{{< include _learning_objectives.md >}}
+<!-- INCLUDE:START -->
+<!-- INCLUDE:END -->
