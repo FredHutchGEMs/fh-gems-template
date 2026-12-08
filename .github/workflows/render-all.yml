@@ -79,6 +79,11 @@ jobs:
           with open("README.md", "w") as f:
               f.write(before + included + after)
           '
+          
+      - name: Confirm README
+        run: |
+          cat README.md
+          
       - name: Commit updated README
         run: |
           git add README.md
@@ -86,4 +91,6 @@ jobs:
           git status
           git push --force -u origin main
         shell: bash
+        with:
+          token: ${{secrets.GH_PAT}}
 
