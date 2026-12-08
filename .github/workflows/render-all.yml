@@ -75,12 +75,12 @@ jobs:
           
       - name: Generate md files
         run: |
-          quarto render ${{needs.yaml-check.outputs.lo_file_readme}} ${{needs.yaml-check.outputs.desc_file_readme}} --to md
+          quarto render $needs.yaml-check.outputs.lo_file_readme $needs.yaml-check.outputs.desc_file_readme --to md
           
       - name: Inject into README
         run: |
-          Rscript --vanilla resources/update_readme.R -d '${{needs.yaml-check.outputs.lo_file_readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
-          Rscript --vanilla resources/update_readme.R -d '${{needs.yaml-check.outputs.desc_file_readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
+          Rscript --vanilla resources/update_readme.R -d '$needs.yaml-check.outputs.lo_file_readme' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
+          Rscript --vanilla resources/update_readme.R -d '$needs.yaml-check.outputs.desc_file_readme' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
           
       - name: Confirm README
         run: |
