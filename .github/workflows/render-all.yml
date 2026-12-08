@@ -34,20 +34,20 @@ jobs:
       desc_file_readme: "${{ env.README_DESC }}"
 
 
-  render-course:
-    name: Render course preview
-    needs: yaml-check
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Run render
-        id: render
-        uses: ottrproject/ottr-preview@main
-        with:
-          toggle_website: ${{needs.yaml-check.outputs.toggle_website}}
-          preview: false
-          token: ${{ secrets.GH_PAT }}
-          docker_image: ${{needs.yaml-check.outputs.rendering_docker_image}}
+  # render-course:
+  #   name: Render course preview
+  #   needs: yaml-check
+  #   runs-on: ubuntu-latest
+  # 
+  #   steps:
+  #     - name: Run render
+  #       id: render
+  #       uses: ottrproject/ottr-preview@main
+  #       with:
+  #         toggle_website: ${{needs.yaml-check.outputs.toggle_website}}
+  #         preview: false
+  #         token: ${{ secrets.GH_PAT }}
+  #         docker_image: ${{needs.yaml-check.outputs.rendering_docker_image}}
           
   # GEMs special updating
   update-readme:
@@ -78,12 +78,12 @@ jobs:
           
       - name: Generate md files
         run: |
-          quarto render ${{env.lo_file_readme}} ${{env.desc_file_readme}} --to md
+          quarto render ${{update-readme.env.lo_file_readme}} ${{update-readme.env.desc_file_readme}} --to md
           
       - name: Inject into README
         run: |
-          Rscript --vanilla resources/update_readme.R -d '${{env.lo_file_readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
-          Rscript --vanilla resources/update_readme.R -d '${{env.desc_file_readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
+          Rscript --vanilla resources/update_readme.R -d '${{update-readme.env.lo_file_readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
+          Rscript --vanilla resources/update_readme.R -d '${{update-readme.env.desc_file_readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
           
       - name: Confirm README
         run: |
