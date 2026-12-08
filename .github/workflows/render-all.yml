@@ -30,8 +30,8 @@ jobs:
       toggle_website: "${{ env.RENDER_WEBSITE }}"
       rendering_docker_image: "${{ env.RENDERING_DOCKER_IMAGE }}"
       render_github_readme: "${{ env.RENDER_GITHUB_README }}"
-      lo_file_readme: "${{ env.README_FILE_LO }}"
-      desc_file_readme: "${{ env.README_FILE_DESC }}"
+      lo_file_readme: "${{ env.LO_FILE_README }}"
+      desc_file_readme: "${{ env.DESC_FILE_README }}"
 
 
   # render-course:
