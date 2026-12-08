@@ -53,7 +53,7 @@ jobs:
   update-readme:
     name: Update GitHub README
     needs: [yaml-check, render-course]
-    if: ${{needs.set-up.render-github-readme == 'true'}}
+    if: ${{needs.yaml-check.render-github-readme == 'true'}}
     runs-on: ubuntu-latest
     container:
       image: ${{needs.yaml-check.outputs.rendering_docker_image}}
