@@ -1,0 +1,19 @@
+---
+title: "**{MODULE NAME}**"
+---
+
+<!-- Do not rename this file, it will break workflows -->
+
+# Description
+
+# Learning Objectives
+
+# Part I
+
+::: {.callout-note}
+## Check Your Knowledge
+
+1.
+2.
+3.
+:::

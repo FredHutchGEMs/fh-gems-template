@@ -4,11 +4,13 @@ title: "**Instructor Guide: {MODULE NAME}**"
 
 # **Materials**
 
-[Student Activity: Google Doc]({add link}){.content-button} 
+<!-- To add the Google Doc, upload the docx file and set the sharing link to "everyone can view". To update, upload a docx of the same name in the same location (if done correctly, the link is unchanged). -->
 
-[Student Activity: Word Doc]({add link}){.content-button} 
+[Student Activity: Google Doc]({add link}){.content-button}
 
-[Student Activity: Web Version]({add link}){.content-button}
+[Student Activity: Word Doc](module/student_activity.docx){.content-button} 
+
+[Student Activity: Web Version](module/student_activity.qmd){.content-button}
 
 # **Supplemental Materials**
 
@@ -18,7 +20,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas rhoncus turpis
 
 # **Questions and Answer Key**
 
-[Student Activity: Questions Only]({add link}){.content-button}
+[Student Activity: Questions Only](module/questions_only.docx){.content-button}
 
 [Student Activity: Answer Key]({add link}){.content-button}
 

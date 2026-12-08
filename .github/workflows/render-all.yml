@@ -95,8 +95,8 @@ jobs:
           fi
 
   # GEMs data etc
-  gems-cleanup:
-    name: GEMs final cleanup
+  gems-rendering:
+    name: GEMs rendering
     needs: [yaml-check, render-course, update-readme]
     runs-on: ubuntu-latest
     container:
@@ -118,8 +118,17 @@ jobs:
         
       # Custom for GEMs: Copy over data dir
       - name: Copy data
-        id: data
         run: cp -r data docs
+        
+      # Custom for GEMs: create qmd file that only contains the questions
+      - name: Run render questions only file
+        run: Rscript --vanilla resources/questions_only.R   
+        
+      # Custom for GEMs: render docx
+      - name: Run render docx
+        run: |
+          quarto render module/student_activity.qmd --to docx
+          quarto render docs/module/questions_only.qmd --to docx
   
       # Commit the rendered course files
       - name: Commit docs dirc
