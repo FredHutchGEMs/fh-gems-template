@@ -52,7 +52,7 @@ jobs:
   # GEMs special updating
   update-readme:
     name: Update GitHub README
-    needs: [yaml-check, render-course]
+    needs: yaml-check
     if: ${{needs.yaml-check.outputs.render_github_readme == 'true'}}
     runs-on: ubuntu-latest
     container:
