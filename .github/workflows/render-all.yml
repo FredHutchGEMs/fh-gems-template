@@ -82,9 +82,11 @@ jobs:
           Rscript --vanilla resources/update_readme.R -d '${{needs.yaml-check.outputs.lo_file_readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
           Rscript --vanilla resources/update_readme.R -d '${{needs.yaml-check.outputs.desc_file_readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
           
+      # Stage only README.md and discard other stuff
       - name: Commit updated README
         run: |
           git add README.md
+          git restore .
           git commit -m 'Populate GitHub README with qmd contents'
           git status
           git push --force -u origin main
@@ -102,7 +104,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GH_PAT }}
+          token: ${{ secrets.GH_PAT }} # Needed for the next steps to run
   
       # Set up git checkout
       - name: Set up git checkout
