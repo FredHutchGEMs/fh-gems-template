@@ -29,9 +29,9 @@ jobs:
     outputs:
       toggle_website: "${{ env.RENDER_WEBSITE }}"
       rendering_docker_image: "${{ env.RENDERING_DOCKER_IMAGE }}"
-      render-github-readme: "${{ env.RENDER_README }}"
-      lo-file-readme: "${{ env.README_LO }}"
-      desc-file-readme: "${{ env.README_DESC }}"
+      render_github_readme: "${{ env.RENDER_README }}"
+      lo_file_readme: "${{ env.README_LO }}"
+      desc_file_readme: "${{ env.README_DESC }}"
 
 
   render-course:
@@ -53,7 +53,7 @@ jobs:
   update-readme:
     name: Update GitHub README
     needs: [yaml-check, render-course]
-    if: ${{needs.yaml-check.render-github-readme == 'true'}}
+    if: ${{needs.yaml-check.render_github_readme == 'true'}}
     runs-on: ubuntu-latest
     container:
       image: ${{needs.yaml-check.outputs.rendering_docker_image}}
@@ -75,12 +75,12 @@ jobs:
           
       - name: Generate md files
         run: |
-          quarto render ${{needs.set-up.lo-file-readme}} ${{needs.set-up.desc-file-readme}} --to md
+          quarto render ${{needs.set-up.lo_file_readme}} ${{needs.set-up.desc_file_readme}} --to md
           
       - name: Inject into README
         run: |
-          Rscript --vanilla resources/update_readme.R -d '${{needs.set-up.lo-file-readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
-          Rscript --vanilla resources/update_readme.R -d '${{needs.set-up.desc-file-readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
+          Rscript --vanilla resources/update_readme.R -d '${{needs.set-up.lo_file_readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
+          Rscript --vanilla resources/update_readme.R -d '${{needs.set-up.desc_file_readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
           
       - name: Confirm README
         run: |
