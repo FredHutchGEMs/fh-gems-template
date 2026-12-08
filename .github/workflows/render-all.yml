@@ -29,6 +29,10 @@ jobs:
     outputs:
       toggle_website: "${{ env.RENDER_WEBSITE }}"
       rendering_docker_image: "${{ env.RENDERING_DOCKER_IMAGE }}"
+      render-github-readme: "${{ env.RENDER_README }}"
+      lo-file-readme: "${{ env.README_LO }}"
+      desc-file-readme: "${{ env.README_DESC }}"
+
 
   render-course:
     name: Render course preview
@@ -48,8 +52,11 @@ jobs:
   # GEMs special updating
   update-readme:
     name: Update GitHub README
-    needs: render-course
+    needs: [yaml-check, render-course]
+    if: ${{needs.set-up.render-github-readme == 'true'}}
     runs-on: ubuntu-latest
+    container:
+      image: ${{needs.yaml-check.outputs.rendering_docker_image}}
 
     steps:
       - name: Checkout
@@ -66,20 +73,14 @@ jobs:
           git config --global user.name "jhudsl-robot"
         shell: bash
           
-      - name: Edit README
+      - name: Generate md files
         run: |
-          python3 -c '
-          with open("README.md", "r") as f:
-              readme = f.read()
-          with open("_learning_objectives.md", "r") as f:
-              included = f.read()
-          start = "<!-- INCLUDE:START -->"
-          end = "<!-- INCLUDE:END -->"
-          before = readme.split(start)[0] + start + "\n"
-          after = "\n" + end + readme.split(end)[1]
-          with open("README.md", "w") as f:
-              f.write(before + included + after)
-          '
+          quarto render ${{needs.set-up.lo-file-readme}} ${{needs.set-up.desc-file-readme}} --to md
+          
+      - name: Inject into README
+        run: |
+          Rscript --vanilla resources/update_readme.R -d '${{needs.set-up.lo-file-readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
+          Rscript --vanilla resources/update_readme.R -d '${{needs.set-up.desc-file-readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
           
       - name: Confirm README
         run: |
@@ -88,7 +89,7 @@ jobs:
       - name: Commit updated README
         run: |
           git add README.md
-          git commit -m 'Update README with external md'
+          git commit -m 'Populate GitHub README with qmd contents'
           git status
           git push --force -u origin main
         shell: bash

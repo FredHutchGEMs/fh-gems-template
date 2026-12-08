@@ -31,23 +31,10 @@ Contributions are welcome. Please read the [OTTR contributing guide](https://git
 
 # {💎 Module Title}
 
-## Description
+<!-- Description -->
+<!-- DESC:START -->
+<!-- DESC:END -->
 
-## Learning Objectives
-
-<!-- INCLUDE:START -->
-
-
-<!-- Make sure to mention from where the learning objectives were derived. Check out the GSA learning framework, both at https://genetics-gsa.org/education/genetics-learning-framework/ and in the resources folder in this repository. -->
-
-# **Learning Objectives**
-
-1.  Praesent eleifend rhoncus nulla.
-
-2.  Duis aliquam, urna eu scelerisque tincidunt.
-
-3.  Nisi turpis tincidunt nunc, quis volutpat elit urna a massa.
-
-4.  Phasellus facilisis erat non risus ullamcorper.
-
-<!-- INCLUDE:END -->
+<!-- Learning Objectives -->
+<!-- LO:START -->
+<!-- LO:END -->
