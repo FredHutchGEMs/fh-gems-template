@@ -57,9 +57,6 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ${{needs.yaml-check.outputs.rendering_docker_image}}
-    env:
-      lo_file_readme: ${{needs.yaml-check.outputs.lo_file_readme}}
-      desc_file_readme: ${{needs.yaml-check.outputs.desc_file_readme}}
 
     steps:
       - name: Checkout
@@ -77,13 +74,19 @@ jobs:
         shell: bash
           
       - name: Generate md files
+        env:
+          lo_file_readme: ${{needs.yaml-check.outputs.lo_file_readme}}
+          desc_file_readme: ${{needs.yaml-check.outputs.desc_file_readme}}
         run: |
-          quarto render ${{update-readme.env.lo_file_readme}} ${{update-readme.env.desc_file_readme}} --to md
+          quarto render ${{env.lo_file_readme}} ${{env.desc_file_readme}} --to md
           
       - name: Inject into README
+        env:
+          lo_file_readme: ${{needs.yaml-check.outputs.lo_file_readme}}
+          desc_file_readme: ${{needs.yaml-check.outputs.desc_file_readme}}
         run: |
-          Rscript --vanilla resources/update_readme.R -d '${{update-readme.env.lo_file_readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
-          Rscript --vanilla resources/update_readme.R -d '${{update-readme.env.desc_file_readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
+          Rscript --vanilla resources/update_readme.R -d '${{env.lo_file_readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
+          Rscript --vanilla resources/update_readme.R -d '${{env.desc_file_readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
           
       - name: Confirm README
         run: |
