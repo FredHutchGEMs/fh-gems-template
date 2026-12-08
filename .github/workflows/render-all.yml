@@ -29,7 +29,7 @@ jobs:
     outputs:
       toggle_website: "${{ env.RENDER_WEBSITE }}"
       rendering_docker_image: "${{ env.RENDERING_DOCKER_IMAGE }}"
-      render_github_readme: "${{ env.RENDER_README }}"
+      render_github_readme: "${{ env.RENDER_GITHUB_README }}"
       lo_file_readme: "${{ env.README_LO }}"
       desc_file_readme: "${{ env.README_DESC }}"
 
