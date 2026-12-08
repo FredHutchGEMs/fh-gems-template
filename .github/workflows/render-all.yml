@@ -86,7 +86,7 @@ jobs:
       - name: Commit updated README
         run: |
           git add README.md
-          git restore .
+          git clean -fx
           git commit -m 'Populate GitHub README with qmd contents'
           git status
           git push --force -u origin main
