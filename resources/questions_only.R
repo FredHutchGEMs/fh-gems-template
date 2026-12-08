@@ -5,6 +5,11 @@ make_questions_file <- function(qmdfile){
   input_file <- paste0(here::here(), "/module/", qmdfile)
   output_file <- paste0(here::here(), "/docs/module/", str_replace(qmdfile, "student_activity", "questions_only"))
   
+  # Create module directory in docs if needed
+  if(!dir.exists(paste0(here::here(), "/docs/module"))){
+    dir.create(paste0(here::here(), "/docs/module"))
+  }
+  
   # Get lines
   qmd_lines <- readLines(input_file, warn = FALSE)
   
