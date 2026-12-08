@@ -33,26 +33,25 @@ jobs:
       lo_file_readme: "${{ env.LO_FILE_README }}"
       desc_file_readme: "${{ env.DESC_FILE_README }}"
 
+  render-course:
+    name: Render course preview
+    needs: yaml-check
+    runs-on: ubuntu-latest
 
-  # render-course:
-  #   name: Render course preview
-  #   needs: yaml-check
-  #   runs-on: ubuntu-latest
-  # 
-  #   steps:
-  #     - name: Run render
-  #       id: render
-  #       uses: ottrproject/ottr-preview@main
-  #       with:
-  #         toggle_website: ${{needs.yaml-check.outputs.toggle_website}}
-  #         preview: false
-  #         token: ${{ secrets.GH_PAT }}
-  #         docker_image: ${{needs.yaml-check.outputs.rendering_docker_image}}
+    steps:
+      - name: Run render
+        id: render
+        uses: ottrproject/ottr-preview@main
+        with:
+          toggle_website: ${{needs.yaml-check.outputs.toggle_website}}
+          preview: false
+          token: ${{ secrets.GH_PAT }}
+          docker_image: ${{needs.yaml-check.outputs.rendering_docker_image}}
           
   # GEMs special updating
   update-readme:
     name: Update GitHub README
-    needs: yaml-check
+    needs: [yaml-check, render-course]
     if: ${{needs.yaml-check.outputs.render_github_readme == 'true'}}
     runs-on: ubuntu-latest
     container:
@@ -63,28 +62,25 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          token: ${{ secrets.GH_PAT }} # Needed for the next steps to run (?)
+          token: ${{ secrets.GH_PAT }} # Needed for the next steps to run
           
       # Set up git checkout
       - name: Set up git checkout
         run: |
           git config --global --add safe.directory $GITHUB_WORKSPACE
-          git config --global user.email "itcrtrainingnetwork@gmail.com"
-          git config --global user.name "jhudsl-robot"
-        shell: bash
-          
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+      
+      # Create the md files so that they can be inserted into the README.md
       - name: Generate md files
         run: |
           quarto render ${{needs.yaml-check.outputs.lo_file_readme}} ${{needs.yaml-check.outputs.desc_file_readme}} --to md
-          
+      
+      # Edit the README.md file
       - name: Inject into README
         run: |
           Rscript --vanilla resources/update_readme.R -d '${{needs.yaml-check.outputs.lo_file_readme}}' -s '<!-- LO:START -->' -e '<!-- LO:END -->'
           Rscript --vanilla resources/update_readme.R -d '${{needs.yaml-check.outputs.desc_file_readme}}' -s '<!-- DESC:START -->' -e '<!-- DESC:END -->'
-          
-      - name: Confirm README
-        run: |
-          cat README.md
           
       - name: Commit updated README
         run: |
@@ -92,5 +88,38 @@ jobs:
           git commit -m 'Populate GitHub README with qmd contents'
           git status
           git push --force -u origin main
-        shell: bash
 
+  # GEMs data etc
+  gems-cleanup:
+    name: GEMs final cleanup
+    needs: [yaml-check, render-course, update-readme]
+    runs-on: ubuntu-latest
+    container:
+      image: ${{needs.yaml-check.outputs.rendering_docker_image}}
+
+    steps:
+      - name: Checkout files
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GH_PAT }}
+  
+      # Set up git checkout
+      - name: Set up git checkout
+        run: |
+          git config --global --add safe.directory $GITHUB_WORKSPACE
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+        
+      # Custom for GEMs: Copy over data dir
+      - name: Copy data
+        id: data
+        run: cp -r data docs
+  
+      # Commit the rendered course files
+      - name: Commit docs dirc
+        run: |
+          git add --force docs/*
+          git commit -m 'Transfer data directory' || echo "No changes to commit"
+          git status docs/*
+          git push --force -u origin main  || echo "No changes to push"

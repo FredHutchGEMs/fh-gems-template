@@ -32,6 +32,7 @@ Contributions are welcome. Please read the [OTTR contributing guide](https://git
 # {💎 Module Title}
 
 <!-- Description -->
+<!-- Do not edit between the START and END tags -->
 <!-- DESC:START -->
 <!--
 Describe the module.
@@ -54,6 +55,7 @@ Activity!</a>
 <!-- DESC:END -->
 
 <!-- Learning Objectives -->
+<!-- Do not edit between the START and END tags -->
 <!-- LO:START -->
 <!-- Make sure to mention from where the learning objectives were derived. Check out the GSA learning framework, both at https://genetics-gsa.org/education/genetics-learning-framework/ and in the resources folder in this repository. -->
 
