@@ -9,7 +9,7 @@ group:
         exclude: |
           send-updates.yml
           test-send-updates.yml
-          starting-course.yml
+# starting-course.yml
       - source: config_automation.yml
         dest: config_automation.yml
       - source: _evaluation.qmd
@@ -18,6 +18,9 @@ group:
         dest: _quarto.yml
       - source: assets/
         dest: assets/
+      - source: resources/
+        dest: resources/
   # Repositories to receive changes
     repos: |
       FredHutchGEMs/test-sync
+      FredHutchGEMs/fh-gems-popgen
