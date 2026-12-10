@@ -1,7 +1,7 @@
 
 The following files need to be edited to get this new module started!
 
-- [ ] `README.md` - Fill in all the `{ }`.
+- [ ] `README.md` - Fill in the Module Title inside the `{ }`. You can delete the OTTR and Template related info above `# {💎 Module Title}`
 - [ ] `index.qmd` - `title:` should be updated.
 - [ ] `_quarto.yml`
   - [ ] Under "Student Activity" make sure the `href:` points to the correct `.qmd` file.
