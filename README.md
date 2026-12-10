@@ -31,7 +31,7 @@ Contributions are welcome. Please read the [OTTR contributing guide](https://git
 
 # {💎 Module Title}
 
-This source code renders the module [{Module name}]({url the module renders to}). This Module is part of the Genomics Education Modules (GEMs) Program, led by Fred Hutch Cancer Center. You can find out more about the project at <genomicseducation.org>.
+This source code renders the module [{Module name}]({url the module renders to}). This Module is part of the Genomics Education Modules (GEMs) Program, led by [Fred Hutch Cancer Center](https://www.fredhutch.org/en.html). You can find out more about the project at [genomicseducation.org](https://genomicseducation.org).
 
 If you would like to contribute to this material, file a GitHub issue or pull request in this repository or get in touch with us at **gems at fredhutch.org**.
 
@@ -74,7 +74,7 @@ Activity!</a>
 4.  Phasellus facilisis erat non risus ullamcorper.
 <!-- LO:END -->
 
-## Encountering problems?
+# Encountering problems?
 
 If you are encountering any problems with this module, please file a GitHub issue or contact us at **gems at fredhutch.org**.
 
