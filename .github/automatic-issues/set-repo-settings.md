@@ -4,6 +4,7 @@
 - [ ] GitHub pages is turned on.
   - [ ] Go to `Settings` > `Pages`. Underneath `Source`, choose `main` for the branch and select the `docs` folder. Then click `Save`.  
   - [ ] Check `Enforce HTTPS`.
+  - [ ] On the home page for the repo, add the URL to the repository details (Gear icon next to "About"). The URL should look like "https://genomicseducation.org/REPO-NAME".
 
 - [ ] [Set branch protections settings](https://www.ottrproject.org/getting_started.html#8_Set_up_branch_rules).
   - [ ] `main` branch has been set up:
