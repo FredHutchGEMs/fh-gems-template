@@ -78,10 +78,7 @@ Activity!</a>
 
 If you are encountering any problems with this module, please file a GitHub issue or contact us at **gems at fredhutch.org**.
 
-[![Creative Commons License](https://i.creativecommons.org/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)
-
-All materials in this course are licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) unless noted otherwise.
-
 <p align="center">
+  <sub>All materials in this course are licensed under a <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a> unless noted otherwise.</sub>
   <sub>GEMs is funded by the National Human Genome Research Institute <a href="https://reporter.nih.gov/search/SjWuEKrSVEGVaHvRb9L-vg/project-details/10854368">1R25HG013489</a>.</sub>
 </p>
