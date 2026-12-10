@@ -18,6 +18,9 @@ group:
         dest: _quarto.yml
       - source: assets/
         dest: assets/
+      - source: resources/
+        dest: resources/
   # Repositories to receive changes
     repos: |
       FredHutchGEMs/test-sync
+      FredHutchGEMs/fh-gems-popgen
