@@ -31,6 +31,10 @@ Contributions are welcome. Please read the [OTTR contributing guide](https://git
 
 # {💎 Module Title}
 
+This source code renders the module [{Module name}]({url the module renders to}). This Module is part of the Genomics Education Modules (GEMs) Program, led by Fred Hutch Cancer Center. You can find out more about the project at <genomicseducation.org>.
+
+If you would like to contribute to this material, file a GitHub issue or pull request in this repository or get in touch with us at **gems at fredhutch.org**.
+
 <!-- Description -->
 <!-- Do not edit between the START and END tags -->
 <!-- DESC:START -->
@@ -69,3 +73,15 @@ Activity!</a>
 
 4.  Phasellus facilisis erat non risus ullamcorper.
 <!-- LO:END -->
+
+## Encountering problems?
+
+If you are encountering any problems with this module, please file a GitHub issue or contact us at **gems at fredhutch.org**.
+
+[![Creative Commons License](https://i.creativecommons.org/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)
+
+All materials in this course are licensed under a [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) unless noted otherwise.
+
+<p align="center">
+  <sub>GEMs is funded by the National Human Genome Research Institute <a href="https://reporter.nih.gov/search/SjWuEKrSVEGVaHvRb9L-vg/project-details/10854368">1R25HG013489</a>.</sub>
+</p>
