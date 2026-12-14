@@ -24,6 +24,10 @@ group:
         dest: assets/
       - source: resources/
         dest: resources/
+        exclude: |
+          dictionary.txt
+          ignore-urls.txt
+          exclude_files.txt
   # Repositories to receive changes
     repos: |
       FredHutchGEMs/test-sync
