@@ -36,6 +36,7 @@ jobs:
             .github/workflows/send-updates.yml \
             .github/workflows/test-send-updates.yml \
             .github/workflows/starting-course.yml \
+            .github/workflows/docker-test.yml \
             .github/sync.yml \
             .github/switch_sync_repo.R \
             docs/*.html \
