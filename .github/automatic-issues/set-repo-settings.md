@@ -11,6 +11,7 @@
     - [ ] `Require pull request reviews before merging` box is checked.
     - [ ] `Require status checks to pass before merging` box is checked.
       - [ ] Underneath that `Require branches to be up to date before merging` box is checked.
+  - [ ] Add `jhudsl-robot` to the "Bypass list" at the top of the page: Click "+ Add bypass" and start typing the name to add.
   - [ ] Click `Save` at the bottom of the page!
 &nbsp;
 - [ ] Google Analytics is set up.
