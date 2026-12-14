@@ -2,7 +2,7 @@
 The following files need to be edited to get this new module started!
 
 - [ ] `README.md` 
-   - [ ] Fill in the Module Title inside the `{ }`. You can delete the OTTR and Template related info above "# {💎 Module Title}"
+   - [ ] Fill in the Module Title inside the `{ }`. You can delete the OTTR and Template related info above "# 💎 {Module Title}". Delete the curly braces.
    - [ ] Fill in [{Module name}]({url the module renders to}).  
 &nbsp;
 - [ ] `index.qmd` - `title:` should be updated.
