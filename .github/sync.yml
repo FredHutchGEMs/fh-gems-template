@@ -12,8 +12,6 @@ group:
           starting-course.yml
       - source: config_automation.yml
         dest: config_automation.yml
-      - source: README.md
-        dest: README.md
       - source: LICENSE
         dest: LICENSE
       - source: _evaluation.qmd
