@@ -12,6 +12,10 @@ group:
           starting-course.yml
       - source: config_automation.yml
         dest: config_automation.yml
+      - source: README.md
+        dest: README.md
+      - source: LICENSE
+        dest: LICENSE
       - source: _evaluation.qmd
         dest: _evaluation.qmd
       - source: _quarto.yml
@@ -24,3 +28,4 @@ group:
     repos: |
       FredHutchGEMs/test-sync
       FredHutchGEMs/fh-gems-popgen
+      FredHutchGEMs/fh-gems-dna-barcoding
