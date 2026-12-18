@@ -1,5 +1,5 @@
 ---
-title: "**Instructor Guide: {MODULE NAME}**"
+title: "**Overview: {MODULE NAME}**"
 ---
 
 {{< include _description.qmd >}}
